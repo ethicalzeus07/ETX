@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Bart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep:    #05040C;
+      --bg-warm:    #0B0818;
+      --bg-mid:     #110C22;
+      --purple:     #1C1238;
+      --purple-lit: #2E1E50;
+      --violet:     #6B4A9E;
+      --violet-dim: #3D2862;
+      --orange:     #C87020;
+      --orange-bright: #E08830;
+      --orange-glow:   #F4A848;
+      --parchment:     #F5EDD5;
+      --parchment-alt: #EEE3BC;
+      --parchment-dim: #E7D9A8;
+      --ink:        #160A28;
+      --ink-mid:    #2C1848;
+      --ink-light:  #3E2858;
+      --cream:      #F9F1E0;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse 100% 70% at 50% 60%, #1A0E3A 0%, #05040C 72%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 18% 22%, rgba(200,140,255,0.28) 0%, transparent 100%),
+        radial-gradient(1px 1px at 78% 14%, rgba(200,140,255,0.18) 0%, transparent 100%),
+        radial-gradient(1px 1px at 42% 68%, rgba(240,168,72,0.20) 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 46%, rgba(200,140,255,0.24) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 82%, rgba(240,168,72,0.16) 0%, transparent 100%),
+        radial-gradient(1px 1px at 62% 32%, rgba(200,140,255,0.20) 0%, transparent 100%),
+        radial-gradient(1px 1px at 32% 88%, rgba(240,168,72,0.14) 0%, transparent 100%),
+        radial-gradient(1px 1px at 94% 72%, rgba(200,140,255,0.22) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 750px;
+      height: 480px;
+      background: radial-gradient(ellipse, rgba(107,74,158,0.12) 0%, transparent 68%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 2px;
+      opacity: 0;
+      animation: rainFall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rainFall {
+      0%   { transform: translateY(-12vh) translateX(0) rotate(var(--angle, 8deg));              opacity: 0; }
+      5%   { opacity: var(--peak, 0.45); }
+      88%  { opacity: calc(var(--peak, 0.45) * 0.5); }
+      100% { transform: translateY(112vh) translateX(var(--dx, 0)) rotate(var(--angle, 8deg)); opacity: 0; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      animation: rise 1.8s cubic-bezier(.22,.82,.34,1) forwards;
+      opacity: 0;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Patrick Hand', cursive;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--orange-glow);
+      letter-spacing: 0.14em;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 0.6s forwards;
+    }
+
+    .hero-name {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(6rem, 18vw, 13rem);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      margin-top: 0.2em;
+      color: var(--cream);
+      font-style: italic;
+      opacity: 0;
+      animation: fadeUp 1.2s ease-out 0.9s forwards;
+    }
+
+    .hero-tagline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-style: italic;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      color: rgba(249,241,224,0.42);
+      margin-top: 1.6rem;
+      max-width: 520px;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 1.4s forwards;
+    }
+
+    /* badge row */
+    .hero-badges {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.6rem;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 1.8s forwards;
+    }
+
+    .badge {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      border: 1px solid;
+    }
+
+    .badge-purple { color: rgba(180,150,255,0.8); border-color: rgba(107,74,158,0.45); background: rgba(107,74,158,0.12); }
+    .badge-orange { color: rgba(244,168,72,0.85); border-color: rgba(200,112,32,0.40); background: rgba(200,112,32,0.10); }
+
+    .hero-from {
+      display: inline-block;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--orange-bright);
+      margin-top: 1.6rem;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 2.1s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 2.7s forwards;
+    }
+
+    .scroll-cue span { font-family: 'Patrick Hand', cursive; font-size: 0.85rem; letter-spacing: 0.15em; color: rgba(249,241,224,0.28); }
+
+    .scroll-cue-line {
+      width: 1px; height: 35px;
+      background: linear-gradient(to bottom, rgba(107,74,158,0.65), transparent);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 0.3; transform: scaleY(0.7); transform-origin: top; }
+      50%      { opacity: 0.9; transform: scaleY(1);   transform-origin: top; }
+    }
+
+    /* ════════════════════════════════
+       SHARED UTILS
+    ════════════════════════════════ */
+    .section-label {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--violet);
+      opacity: 0.7;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ════════════════════════════════
+       LETTER
+    ════════════════════════════════ */
+    .letter-wrap {
+      background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-warm) 18%, var(--bg-mid) 100%);
+      padding: 5rem 1.5rem 6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .letter-card {
+      max-width: 700px;
+      width: 100%;
+      background: var(--parchment);
+      position: relative;
+      padding: 3.5rem 4rem 4rem;
+      box-shadow: 0 0 0 1px rgba(107,74,158,0.14), 0 25px 70px rgba(0,0,0,0.72), inset 0 0 40px rgba(180,140,255,0.03);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(120,90,160,0.09) 31px, rgba(120,90,160,0.09) 32px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .letter-card::after {
+      content: '';
+      position: absolute;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 2px solid rgba(100,70,140,0.09);
+      box-shadow: inset 0 0 8px rgba(100,70,140,0.06), 0 0 0 5px rgba(100,70,140,0.04);
+      top: -20px; right: 50px;
+      pointer-events: none;
+    }
+
+    .letter-card > * { position: relative; z-index: 1; }
+
+    .letter-date { font-family: 'Patrick Hand', cursive; font-size: 0.95rem; color: var(--ink-mid); opacity: 0.5; text-align: right; margin-bottom: 2.2rem; }
+    .letter-salutation { font-family: 'Patrick Hand', cursive; font-size: 2.4rem; font-weight: 600; color: var(--ink); margin-bottom: 1.8rem; }
+    .letter-body { font-family: 'Space Grotesk', sans-serif; font-size: 1.04rem; line-height: 1.95; color: var(--ink-light); }
+    .letter-body p { margin-bottom: 1.5rem; }
+    .letter-body p:last-child { margin-bottom: 0; }
+    .em2 { color: var(--ink); font-weight: 500; }
+
+    .sig { margin-top: 2.8rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .sig-close { font-family: 'Space Grotesk', sans-serif; font-style: italic; font-size: 1rem; color: var(--ink-light); }
+    .sig-name  { font-family: 'Patrick Hand', cursive; font-size: 3.2rem; font-weight: 700; color: var(--ink); line-height: 1; margin-top: 0.4rem; }
+
+    /* ════════════════════════════════
+       THINGS I'LL REMEMBER
+    ════════════════════════════════ */
+    .remember-wrap {
+      background: var(--bg-mid);
+      padding: 4rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .remember-card {
+      max-width: 700px;
+      width: 100%;
+      background: var(--parchment-alt);
+      padding: 2.8rem 3.5rem;
+      box-shadow: 0 0 0 1px rgba(107,74,158,0.12), 0 20px 55px rgba(0,0,0,0.65);
+      border-radius: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* purple left margin */
+    .remember-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 3.5rem; bottom: 0;
+      width: 1px;
+      background: rgba(107,74,158,0.22);
+    }
+
+    .remember-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(120,90,160,0.07) 31px, rgba(120,90,160,0.07) 32px);
+      pointer-events: none;
+    }
+
+    .remember-card > * { position: relative; z-index: 1; }
+
+    .remember-title { font-family: 'Patrick Hand', cursive; font-size: 1.6rem; font-weight: 700; color: var(--ink); margin-bottom: 1.6rem; padding-left: 1.5rem; }
+
+    .remember-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; padding-left: 1.5rem; }
+
+    .remember-list li {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.97rem; line-height: 1.7;
+      color: var(--ink-light);
+      display: flex; align-items: flex-start; gap: 0.7rem;
+    }
+
+    .remember-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--violet);
+      margin-top: 0.55rem;
+    }
+
+    .remember-list li .tag {
+      display: inline-block;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.78rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 10px;
+      margin-left: 0.3rem;
+      vertical-align: middle;
+    }
+
+    .tag-purple { color: rgba(160,120,255,0.9); background: rgba(107,74,158,0.15); border: 1px solid rgba(107,74,158,0.30); }
+    .tag-orange { color: rgba(244,168,72,0.9);  background: rgba(200,112,32,0.12);  border: 1px solid rgba(200,112,32,0.30); }
+
+    /* ════════════════════════════════
+       FUNNY FLOW
+    ════════════════════════════════ */
+    .flow-wrap {
+      background: linear-gradient(180deg, var(--bg-mid) 0%, var(--purple) 50%, var(--bg-mid) 100%);
+      padding: 4rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .flow-card {
+      max-width: 680px;
+      width: 100%;
+      background: #0C0820;
+      border: 1px solid rgba(107,74,158,0.22);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.72), 0 0 0 1px rgba(107,74,158,0.08);
+    }
+
+    .flow-header {
+      background: #140E28;
+      padding: 0.9rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 1px solid rgba(107,74,158,0.16);
+    }
+
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot-r { background: #2A1018; }
+    .dot-y { background: #2A2010; }
+    .dot-g { background: #102018; }
+
+    .flow-header-title { font-family: 'Patrick Hand', cursive; font-size: 0.9rem; color: rgba(180,150,255,0.40); margin-left: 0.4rem; letter-spacing: 0.08em; }
+
+    .flow-steps { padding: 1.8rem 2rem 1.2rem; display: flex; flex-direction: column; gap: 0; }
+
+    .flow-step { display: flex; align-items: center; gap: 1rem; padding: 0.6rem 0.5rem; border-radius: 3px; transition: background 0.2s; }
+    .flow-step:hover { background: rgba(107,74,158,0.07); }
+
+    .flow-icon { font-size: 1.25rem; width: 2rem; text-align: center; flex-shrink: 0; }
+
+    .flow-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.93rem;
+      color: rgba(220,210,255,0.70);
+      line-height: 1.5;
+    }
+
+    .flow-text .accent { color: rgba(180,150,255,0.90); font-style: italic; }
+    .flow-text .accent-o { color: rgba(244,168,72,0.88); font-style: italic; }
+
+    .flow-arrow { text-align: center; font-size: 0.7rem; color: rgba(107,74,158,0.32); padding: 0.08rem 0; }
+
+    .flow-repeat {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.7rem 1rem; margin: 0.5rem;
+      border: 1px dashed rgba(107,74,158,0.28);
+      border-radius: 3px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.05rem;
+      color: rgba(107,74,158,0.50);
+      letter-spacing: 0.08em;
+    }
+
+    /* ════════════════════════════════
+       AI PROJECT (JIRA-STYLE)
+    ════════════════════════════════ */
+    .ai-wrap {
+      background: var(--bg-warm);
+      padding: 5rem 1.5rem 6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .jira-card {
+      max-width: 700px;
+      width: 100%;
+      background: #0E0C1E;
+      border: 1px solid rgba(107,74,158,0.25);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.65);
+    }
+
+    .jira-header {
+      background: #140E2C;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(107,74,158,0.18);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .jira-icon { font-size: 1.1rem; }
+
+    .jira-id {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      color: rgba(107,74,158,0.6);
+      text-transform: uppercase;
+    }
+
+    .jira-title-bar {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      color: rgba(220,210,255,0.82);
+      font-weight: 500;
+    }
+
+    .jira-body { padding: 1.8rem 2rem 2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .jira-row { display: flex; gap: 1rem; align-items: flex-start; }
+
+    .jira-field-label {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(107,74,158,0.55);
+      min-width: 80px;
+      flex-shrink: 0;
+      padding-top: 0.1rem;
+    }
+
+    .jira-field-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(220,210,255,0.65);
+    }
+
+    .jira-tag {
+      display: inline-block;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 10px;
+      margin-right: 0.35rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .jtag-p { color: rgba(180,150,255,0.85); background: rgba(107,74,158,0.18); border: 1px solid rgba(107,74,158,0.32); }
+    .jtag-o { color: rgba(244,168,72,0.85);  background: rgba(200,112,32,0.14);  border: 1px solid rgba(200,112,32,0.30); }
+    .jtag-g { color: rgba(120,210,140,0.85); background: rgba(40,130,70,0.14);   border: 1px solid rgba(40,130,70,0.28); }
+
+    .jira-divider { height: 1px; background: rgba(107,74,158,0.12); }
+
+    .jira-note {
+      font-family: 'Space Grotesk', sans-serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: rgba(220,210,255,0.50);
+    }
+
+    /* ════════════════════════════════
+       APPRECIATION
+    ════════════════════════════════ */
+    .appreciation-wrap {
+      background: var(--bg-mid);
+      padding: 5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .appreciation-card {
+      max-width: 700px;
+      width: 100%;
+      background: var(--parchment);
+      padding: 3rem 4rem;
+      box-shadow: 0 0 0 1px rgba(107,74,158,0.12), 0 20px 55px rgba(0,0,0,0.65);
+      border-radius: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .appreciation-card::before {
+      content: '';
+      position: absolute;
+      top: 2rem; bottom: 2rem; left: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, var(--violet), transparent);
+    }
+
+    .appreciation-title { font-family: 'DM Serif Display', Georgia, serif; font-size: 1.7rem; font-weight: 500; color: var(--ink); margin-bottom: 1.4rem; }
+    .appreciation-body  { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; line-height: 1.9; color: var(--ink-light); }
+    .appreciation-body p { margin-bottom: 1.2rem; }
+    .appreciation-body p:last-child { margin-bottom: 0; }
+
+    /* ════════════════════════════════
+       CLOSING
+    ════════════════════════════════ */
+    .closing-wrap {
+      background: radial-gradient(ellipse 130% 100% at 50% 110%, #1A0E3A 0%, var(--bg-deep) 65%);
+      padding: 6rem 2rem 7rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 120px; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(107,74,158,0.45), transparent);
+    }
+
+    .closing-main {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 300;
+      color: rgba(249,241,224,0.88);
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .closing-note {
+      font-family: 'Space Grotesk', sans-serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      color: rgba(249,241,224,0.46);
+      max-width: 540px;
+      margin: 1.5rem auto 0;
+      line-height: 1.75;
+    }
+
+    .closing-personal {
+      font-family: 'Space Grotesk', sans-serif;
+      font-style: italic;
+      font-size: 0.93rem;
+      color: rgba(180,150,255,0.5);
+      max-width: 480px;
+      margin: 1rem auto 0;
+      line-height: 1.7;
+    }
+
+    .closing-sig {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--orange-bright);
+      margin-top: 2.5rem;
+      display: block;
+    }
+
+    .seal {
+      width: 82px; height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #4A2880, #12082A);
+      margin: 2.5rem auto 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      box-shadow:
+        0 0 0 3px rgba(107,74,158,0.30),
+        0 0 0 8px rgba(107,74,158,0.10),
+        0 14px 35px rgba(0,0,0,0.55);
+      animation: sealPulse 3.5s ease-in-out infinite;
+    }
+
+    @keyframes sealPulse {
+      0%,100% { box-shadow: 0 0 0 3px rgba(107,74,158,0.30), 0 0 0 8px rgba(107,74,158,0.10), 0 14px 35px rgba(0,0,0,0.55); }
+      50%      { box-shadow: 0 0 0 4px rgba(107,74,158,0.50), 0 0 0 14px rgba(107,74,158,0.14), 0 14px 45px rgba(107,74,158,0.20); }
+    }
+
+    @media (max-width: 580px) {
+      .letter-card       { padding: 2.4rem 1.6rem 3rem; }
+      .remember-card     { padding: 2rem 1.5rem; }
+      .remember-card::before { left: 1.5rem; }
+      .remember-title, .remember-list { padding-left: 0.5rem; }
+      .appreciation-card { padding: 2.4rem 1.6rem; }
+      .jira-body         { padding: 1.4rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">thank you,</p>
+    <h1 class="hero-name">Bart</h1>
+    <p class="hero-tagline">for the ideas, the guidance, the chaos, the fishjams, and the Bort Learning</p>
+    <div class="hero-badges">
+      <span class="badge badge-purple">Bort Learning</span>
+      <span class="badge badge-orange">fishjam</span>
+      <span class="badge badge-purple">cat-roomba energy</span>
+      <span class="badge badge-orange">AI project era</span>
+    </div>
+    <span class="hero-from">From Pravar</span>
+  </div>
+  <div class="scroll-cue">
+    <span>read on</span>
+    <div class="scroll-cue-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════ LETTER ═══════════ -->
+<section class="letter-wrap">
+  <p class="section-label reveal">a note</p>
+
+  <article class="letter-card reveal">
+    <p class="letter-date">May 2026</p>
+    <p class="letter-salutation">Dear Bart,</p>
+
+    <div class="letter-body">
+      <p>
+        As this is my last week, I wanted to make a small page to say thank you.
+      </p>
+      <p>
+        Working with you has been one of the most memorable parts of my time here. From AI project
+        conversations to accessibility QA, backlog planning, demo feedback, and random Slack chaos,
+        I always enjoyed getting to work with you.
+      </p>
+      <p>
+        You were never just someone assigning tasks. You helped me think more clearly about the project,
+        break ideas into real tasks, define what "done" should actually mean, and understand how to turn
+        a rough AI accessibility idea into something more structured and realistic. The way you helped
+        shape the backlog, sprint planning, acceptance criteria, and project roadmap gave me a much better
+        sense of how real product and engineering work happens.
+      </p>
+      <p>
+        I also really appreciated how supportive you were outside of just the work. You encouraged me
+        before exams, celebrated my updates, checked in when I was sick, and even told me to go to sleep
+        at 3 AM when I thought I had missed a meeting. That was very Bart.
+      </p>
+      <p>
+        <span class="em2">Thank you for trusting me with accessibility testing, AI project work, and all
+        the weird little details that come with building something new.</span> Thank you for being patient
+        with my questions, for giving thoughtful feedback, and for making work feel fun without making it
+        any less meaningful.
+      </p>
+      <p>
+        I'll miss our conversations, our project brainstorming, and the very specific brand of Slack
+        energy that only you bring.
+      </p>
+    </div>
+
+    <div class="sig">
+      <span class="sig-close">Thanks again,</span>
+      <span class="sig-name">Pravar</span>
+    </div>
+  </article>
+</section>
+
+<!-- ═══════════ THINGS I'LL REMEMBER ═══════════ -->
+<section class="remember-wrap">
+  <p class="section-label reveal">looking back</p>
+
+  <div class="remember-card reveal">
+    <h2 class="remember-title">Things I'll remember from working with you</h2>
+    <ul class="remember-list">
+      <li>The AI project conversations that somehow became real planning</li>
+      <li>"Bort Learning" — because apparently BL is now a thing <span class="tag tag-purple">Bort Learning</span></li>
+      <li>Your very strong Slack emoji game</li>
+      <li>The fishjams <span class="tag tag-orange">fishjam</span></li>
+      <li>The cat-roomba energy</li>
+      <li>The way you made project planning feel less intimidating</li>
+      <li>Your feedback on my demos and ideas</li>
+      <li>The fact that you always made it okay to ask questions</li>
+      <li>You telling me to rest when I was sick or running on no sleep</li>
+      <li>You being genuinely excited when I shared good news</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ FUNNY FLOW ═══════════ -->
+<section class="flow-wrap">
+  <p class="section-label reveal">a very accurate summary</p>
+
+  <div class="flow-card reveal">
+    <div class="flow-header">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <span class="flow-header-title">working-with-bart.flow</span>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="flow-icon">💡</span>
+        <span class="flow-text">Pravar has an idea.</span>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <span class="flow-icon">✨</span>
+        <span class="flow-text">Bart says, <span class="accent">"Amazing."</span></span>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <span class="flow-icon">📋</span>
+        <span class="flow-text">The idea becomes a backlog.</span>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <span class="flow-icon">🗂️</span>
+        <span class="flow-text">The backlog becomes a Jira board.</span>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <span class="flow-icon">📅</span>
+        <span class="flow-text">The Jira board becomes a meeting.</span>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <span class="flow-icon">🔄</span>
+        <span class="flow-text">The meeting gets moved.</span>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <span class="flow-icon">🐟</span>
+        <span class="flow-text">Someone sends a <span class="accent-o">fishjam</span>.</span>
+      </div>
+      <div class="flow-arrow">|</div>
+      <div class="flow-step">
+        <span class="flow-icon">🎉</span>
+        <span class="flow-text">Progress is somehow made.</span>
+      </div>
+      <div class="flow-repeat">
+        <span>↩</span>
+        <span>Repeat.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ AI PROJECT ═══════════ -->
+<section class="ai-wrap">
+  <p class="section-label reveal">the ai project era</p>
+
+  <div class="jira-card reveal">
+    <div class="jira-header">
+      <span class="jira-icon">🤖</span>
+      <span class="jira-id">EPIC - BL-001</span>
+      <span class="jira-title-bar">AI Accessibility Project</span>
+    </div>
+    <div class="jira-body">
+      <div class="jira-row">
+        <span class="jira-field-label">Summary</span>
+        <span class="jira-field-value">One of the best parts of working with you was getting to discuss the AI accessibility project and watch a rough idea turn into something structured and real.</span>
+      </div>
+      <div class="jira-divider"></div>
+      <div class="jira-row">
+        <span class="jira-field-label">What changed</span>
+        <span class="jira-field-value">You helped move the thinking from "this is a cool idea" to "what are the epics, what is the sprint backlog, what are the acceptance criteria, and what does done actually mean?" That shift was genuinely valuable.</span>
+      </div>
+      <div class="jira-divider"></div>
+      <div class="jira-row">
+        <span class="jira-field-label">Labels</span>
+        <span class="jira-field-value">
+          <span class="jira-tag jtag-p">sprint planning</span>
+          <span class="jira-tag jtag-o">accessibility</span>
+          <span class="jira-tag jtag-g">AI</span>
+          <span class="jira-tag jtag-p">Bort Learning</span>
+        </span>
+      </div>
+      <div class="jira-divider"></div>
+      <p class="jira-note">I'll carry that way of thinking into future projects.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ APPRECIATION ═══════════ -->
+<section class="appreciation-wrap">
+  <p class="section-label reveal">what I appreciated most</p>
+
+  <div class="appreciation-card reveal">
+    <h2 class="appreciation-title">You made my ideas feel worth taking seriously</h2>
+    <div class="appreciation-body">
+      <p>
+        When I shared project updates, plans, demos, or rough thoughts, you didn't just acknowledge them.
+        You helped me shape them. You asked the right questions, suggested structure, and pushed the work
+        toward something clearer.
+      </p>
+      <p>
+        That helped me grow a lot. It made me more confident in explaining my ideas, planning engineering
+        work, and thinking beyond just "building the thing" toward what the user can actually do when the
+        feature is done.
+      </p>
+      <p>
+        Also, I still respect the Polish last-name pronunciation side quest.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CLOSING ═══════════ -->
+<section class="closing-wrap">
+  <p class="closing-main reveal">This is not really goodbye.</p>
+  <p class="closing-note reveal">
+    It is just the end of me randomly messaging you with project updates, QA questions,
+    and occasional sleep-deprived confusion.
+  </p>
+  <p class="closing-personal reveal">
+    Thank you for everything, Bart. I'm really grateful I got to work with you.
+  </p>
+  <span class="closing-sig reveal">Pravar</span>
+  <div class="seal reveal">🚀</div>
+</section>
+
+<script>
+  const hero   = document.getElementById('hero');
+  const colors = ['#C87020','#F4A848','#6B4A9E','#B090FF','#F9F1E0'];
+  for (let i = 0; i < 50; i++) {
+    const p  = document.createElement('div');
+    p.className = 'particle';
+    const w  = Math.random() * 1 + 1;
+    const h  = w * (Math.random() * 8 + 6);
+    const dx = (Math.random() - 0.5) * 50;
+    const peak  = (Math.random() * 0.25 + 0.3).toFixed(2);
+    const angle = (Math.random() * 6 + 6).toFixed(1);
+    p.style.cssText = [
+      `width:${w.toFixed(1)}px`, `height:${h.toFixed(1)}px`,
+      `left:${Math.random() * 100}%`,
+      `top:-12px`,
+      `--dx:${dx.toFixed(0)}px`,
+      `--angle:${angle}deg`,
+      `--peak:${peak}`,
+      `background:${colors[Math.floor(Math.random() * colors.length)]}`,
+      `animation-delay:${(Math.random() * 8).toFixed(2)}s`,
+      `animation-duration:${(Math.random() * 2.7 + 1.8).toFixed(2)}s`,
+    ].join(';');
+    hero.appendChild(p);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), 0);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

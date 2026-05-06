@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Joe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700&family=Alex+Brush&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep:       #060306;
+      --bg-warm:       #0E0507;
+      --bg-mid:        #160A0C;
+      --wine:          #280810;
+      --wine-lit:      #3C1018;
+      --burgundy:      #721626;
+      --brass:         #B4902A;
+      --brass-bright:  #CCA838;
+      --brass-glow:    #E4C055;
+      --parchment:     #F5EDD5;
+      --parchment-alt: #EEE3BC;
+      --parchment-dim: #E7D9A8;
+      --ink:           #160608;
+      --ink-mid:       #2C0E14;
+      --ink-light:     #401820;
+      --cream:         #F8F2E2;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse 100% 70% at 50% 60%, #2E0C12 0%, #060306 72%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 18%, rgba(228,192,85,0.28) 0%, transparent 100%),
+        radial-gradient(1px 1px at 76% 12%, rgba(228,192,85,0.20) 0%, transparent 100%),
+        radial-gradient(1px 1px at 44% 66%, rgba(228,192,85,0.16) 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 42%, rgba(228,192,85,0.24) 0%, transparent 100%),
+        radial-gradient(1px 1px at 12% 82%, rgba(180,144,42,0.18) 0%, transparent 100%),
+        radial-gradient(1px 1px at 64% 28%, rgba(228,192,85,0.20) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 91%, rgba(180,144,42,0.14) 0%, transparent 100%),
+        radial-gradient(1px 1px at 93% 70%, rgba(228,192,85,0.22) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 480px;
+      background: radial-gradient(ellipse, rgba(114,22,38,0.14) 0%, transparent 68%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 2px;
+      opacity: 0;
+      animation: rainFall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rainFall {
+      0%   { transform: translateY(-12vh) translateX(0) rotate(var(--angle, 8deg));              opacity: 0; }
+      5%   { opacity: var(--peak, 0.45); }
+      88%  { opacity: calc(var(--peak, 0.45) * 0.5); }
+      100% { transform: translateY(112vh) translateX(var(--dx, 0)) rotate(var(--angle, 8deg)); opacity: 0; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      animation: rise 1.8s cubic-bezier(.22,.82,.34,1) forwards;
+      opacity: 0;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--brass-glow);
+      letter-spacing: 0.14em;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 0.6s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: clamp(6rem, 18vw, 13rem);
+      font-weight: 300;
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      margin-top: 0.2em;
+      color: var(--cream);
+      font-style: italic;
+      opacity: 0;
+      animation: fadeUp 1.2s ease-out 0.9s forwards;
+    }
+
+    .hero-tagline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: rgba(248,242,226,0.42);
+      margin-top: 1.6rem;
+      max-width: 500px;
+      line-height: 1.65;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 1.4s forwards;
+    }
+
+    /* thin ornamental rule */
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 1.4rem auto 0;
+      width: 200px;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 1.8s forwards;
+    }
+
+    .hero-rule-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(180,144,42,0.45));
+    }
+
+    .hero-rule-line.rev {
+      background: linear-gradient(to left, transparent, rgba(180,144,42,0.45));
+    }
+
+    .hero-rule-diamond {
+      width: 5px;
+      height: 5px;
+      background: var(--brass);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .hero-from {
+      display: inline-block;
+      font-family: 'Alex Brush', cursive;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--brass-bright);
+      margin-top: 1.4rem;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 2s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 2.6s forwards;
+    }
+
+    .scroll-cue span { font-family: 'Alex Brush', cursive; font-size: 0.85rem; letter-spacing: 0.15em; color: rgba(248,242,226,0.28); }
+
+    .scroll-cue-line {
+      width: 1px; height: 35px;
+      background: linear-gradient(to bottom, rgba(180,144,42,0.6), transparent);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 0.3; transform: scaleY(0.7); transform-origin: top; }
+      50%      { opacity: 0.9; transform: scaleY(1);   transform-origin: top; }
+    }
+
+    /* ════════════════════════════════
+       SHARED
+    ════════════════════════════════ */
+    .section-label {
+      font-family: 'Alex Brush', cursive;
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass);
+      opacity: 0.65;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ════════════════════════════════
+       LETTER
+    ════════════════════════════════ */
+    .letter-wrap {
+      background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-warm) 18%, var(--bg-mid) 100%);
+      padding: 5rem 1.5rem 6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .letter-card {
+      max-width: 700px;
+      width: 100%;
+      background: var(--parchment);
+      position: relative;
+      padding: 3.5rem 4rem 4rem;
+      box-shadow:
+        0 0 0 1px rgba(114,22,38,0.14),
+        0 25px 70px rgba(0,0,0,0.72),
+        inset 0 0 40px rgba(200,140,100,0.03);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(140,60,60,0.08) 31px, rgba(140,60,60,0.08) 32px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* wine-toned coffee ring */
+    .letter-card::after {
+      content: '';
+      position: absolute;
+      width: 78px; height: 78px;
+      border-radius: 50%;
+      border: 2px solid rgba(114,22,38,0.09);
+      box-shadow: inset 0 0 8px rgba(114,22,38,0.06), 0 0 0 5px rgba(114,22,38,0.04);
+      top: -18px; right: 52px;
+      pointer-events: none;
+    }
+
+    .letter-card > * { position: relative; z-index: 1; }
+
+    .letter-date   { font-family: 'Alex Brush', cursive; font-size: 0.95rem; color: var(--ink-mid); opacity: 0.5; text-align: right; margin-bottom: 2.2rem; }
+    .letter-salutation { font-family: 'Alex Brush', cursive; font-size: 2.4rem; font-weight: 600; color: var(--ink); margin-bottom: 1.8rem; }
+    .letter-body   { font-family: 'Space Grotesk', sans-serif; font-size: 1.04rem; line-height: 1.95; color: var(--ink-light); }
+    .letter-body p { margin-bottom: 1.5rem; }
+    .letter-body p:last-child { margin-bottom: 0; }
+    .em2 { color: var(--ink); font-weight: 500; }
+
+    .sig { margin-top: 2.8rem; display: flex; flex-direction: column; gap: 0.25rem; }
+    .sig-close { font-family: 'Space Grotesk', sans-serif; font-style: italic; font-size: 1rem; color: var(--ink-light); }
+    .sig-name  { font-family: 'Alex Brush', cursive; font-size: 3.2rem; font-weight: 700; color: var(--ink); line-height: 1; margin-top: 0.4rem; }
+
+    /* ════════════════════════════════
+       THINGS I'LL REMEMBER
+    ════════════════════════════════ */
+    .remember-wrap {
+      background: var(--bg-mid);
+      padding: 4rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .remember-card {
+      max-width: 700px;
+      width: 100%;
+      background: var(--parchment-alt);
+      padding: 2.8rem 3.5rem;
+      box-shadow: 0 0 0 1px rgba(114,22,38,0.12), 0 20px 55px rgba(0,0,0,0.65);
+      border-radius: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .remember-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 3.5rem; bottom: 0;
+      width: 1px;
+      background: rgba(114,22,38,0.20);
+    }
+
+    .remember-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(140,60,60,0.07) 31px, rgba(140,60,60,0.07) 32px);
+      pointer-events: none;
+    }
+
+    .remember-card > * { position: relative; z-index: 1; }
+
+    .remember-title { font-family: 'Alex Brush', cursive; font-size: 1.6rem; font-weight: 700; color: var(--ink); margin-bottom: 1.6rem; padding-left: 1.5rem; }
+
+    .remember-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; padding-left: 1.5rem; }
+
+    .remember-list li {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.97rem; line-height: 1.7;
+      color: var(--ink-light);
+      display: flex; align-items: flex-start; gap: 0.7rem;
+    }
+
+    .remember-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      margin-top: 0.58rem;
+    }
+
+    /* ════════════════════════════════
+       MENTOR PULL QUOTE
+    ════════════════════════════════ */
+    .mentor-wrap {
+      background: linear-gradient(180deg, var(--bg-mid) 0%, var(--wine) 50%, var(--bg-mid) 100%);
+      padding: 5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .mentor-card {
+      max-width: 680px;
+      width: 100%;
+      background: #100508;
+      border: 1px solid rgba(114,22,38,0.25);
+      border-radius: 3px;
+      padding: 3.5rem 4rem;
+      position: relative;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.7);
+      overflow: hidden;
+    }
+
+    /* large decorative opening quote */
+    .mentor-card::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.4rem;
+      left: 2.2rem;
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 10rem;
+      line-height: 1;
+      color: rgba(114,22,38,0.18);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .mentor-title {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      font-style: italic;
+      color: rgba(248,242,226,0.82);
+      margin-bottom: 1.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mentor-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mentor-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .mentor-line-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--brass);
+      flex-shrink: 0;
+      margin-top: 0.6rem;
+    }
+
+    .mentor-line-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-style: italic;
+      font-size: 0.97rem;
+      line-height: 1.75;
+      color: rgba(248,242,226,0.58);
+    }
+
+    .mentor-footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(114,22,38,0.20);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(248,242,226,0.50);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ════════════════════════════════
+       LIGHT / SUMMARY
+    ════════════════════════════════ */
+    .summary-wrap {
+      background: var(--bg-warm);
+      padding: 4rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .summary-card {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .summary-title {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(248,242,226,0.80);
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .summary-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .summary-steps::before {
+      content: '';
+      position: absolute;
+      top: 0.55rem; bottom: 0.55rem; left: 1.4rem;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(180,144,42,0.28) 15%, rgba(180,144,42,0.28) 85%, transparent);
+    }
+
+    .sum-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.6rem;
+      padding: 0.6rem 0 1rem;
+    }
+
+    .sum-dot {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: var(--brass);
+      border: 2px solid var(--bg-warm);
+      box-shadow: 0 0 0 1px var(--brass);
+      flex-shrink: 0;
+      margin-top: 0.35rem;
+    }
+
+    .sum-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.97rem;
+      line-height: 1.65;
+      color: rgba(248,242,226,0.60);
+    }
+
+    .sum-text strong {
+      color: rgba(228,192,85,0.80);
+      font-weight: 500;
+    }
+
+    /* ════════════════════════════════
+       GRAD SCHOOL SECTION
+    ════════════════════════════════ */
+    .grad-wrap {
+      background: linear-gradient(180deg, var(--bg-warm) 0%, var(--bg-mid) 100%);
+      padding: 5rem 1.5rem 6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .grad-card {
+      max-width: 700px;
+      width: 100%;
+      background: var(--parchment);
+      position: relative;
+      padding: 3rem 4rem;
+      box-shadow:
+        0 0 0 1px rgba(114,22,38,0.14),
+        0 0 0 4px rgba(114,22,38,0.05),
+        0 20px 60px rgba(0,0,0,0.65);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    /* top brass accent bar */
+    .grad-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, transparent, var(--brass), transparent);
+    }
+
+    .grad-card > * { position: relative; z-index: 1; }
+
+    .grad-icon { font-size: 2.2rem; display: block; margin-bottom: 0.8rem; }
+
+    .grad-title {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .grad-body {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--ink-light);
+    }
+
+    .grad-body p { margin-bottom: 1.2rem; }
+    .grad-body p:last-child { margin-bottom: 0; }
+
+    /* ════════════════════════════════
+       APPRECIATION
+    ════════════════════════════════ */
+    .appreciation-wrap {
+      background: var(--bg-mid);
+      padding: 5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .appreciation-card {
+      max-width: 700px;
+      width: 100%;
+      background: var(--parchment);
+      padding: 3rem 4rem;
+      box-shadow: 0 0 0 1px rgba(114,22,38,0.12), 0 20px 55px rgba(0,0,0,0.65);
+      border-radius: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .appreciation-card::before {
+      content: '';
+      position: absolute;
+      top: 2rem; bottom: 2rem; left: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, transparent, var(--burgundy), transparent);
+    }
+
+    .appreciation-title { font-family: 'Libre Baskerville', Georgia, serif; font-size: 1.7rem; font-weight: 500; color: var(--ink); margin-bottom: 1.4rem; }
+    .appreciation-body  { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; line-height: 1.9; color: var(--ink-light); }
+    .appreciation-body p { margin-bottom: 1.2rem; }
+    .appreciation-body p:last-child { margin-bottom: 0; }
+
+    /* ════════════════════════════════
+       CLOSING
+    ════════════════════════════════ */
+    .closing-wrap {
+      background: radial-gradient(ellipse 130% 100% at 50% 110%, #2E0C12 0%, var(--bg-deep) 65%);
+      padding: 6rem 2rem 7rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 120px; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(180,144,42,0.45), transparent);
+    }
+
+    .closing-main {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+      font-weight: 300;
+      color: rgba(248,242,226,0.88);
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .closing-note {
+      font-family: 'Space Grotesk', sans-serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      color: rgba(248,242,226,0.46);
+      max-width: 540px;
+      margin: 1.5rem auto 0;
+      line-height: 1.75;
+    }
+
+    .closing-sig {
+      font-family: 'Alex Brush', cursive;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--brass-bright);
+      margin-top: 2.5rem;
+      display: block;
+    }
+
+    .seal {
+      width: 82px; height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #7A1828, #1A0508);
+      margin: 2.5rem auto 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      box-shadow:
+        0 0 0 3px rgba(114,22,38,0.32),
+        0 0 0 8px rgba(114,22,38,0.10),
+        0 14px 35px rgba(0,0,0,0.55);
+      animation: sealPulse 3.5s ease-in-out infinite;
+    }
+
+    @keyframes sealPulse {
+      0%,100% { box-shadow: 0 0 0 3px rgba(114,22,38,0.32), 0 0 0 8px rgba(114,22,38,0.10), 0 14px 35px rgba(0,0,0,0.55); }
+      50%      { box-shadow: 0 0 0 4px rgba(114,22,38,0.52), 0 0 0 14px rgba(114,22,38,0.14), 0 14px 45px rgba(114,22,38,0.20); }
+    }
+
+    @media (max-width: 580px) {
+      .letter-card, .grad-card, .appreciation-card { padding: 2.4rem 1.6rem 3rem; }
+      .remember-card  { padding: 2rem 1.5rem; }
+      .remember-card::before { left: 1.5rem; }
+      .remember-title, .remember-list { padding-left: 0.5rem; }
+      .mentor-card    { padding: 2.5rem 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">thank you,</p>
+    <h1 class="hero-name">Joe</h1>
+    <p class="hero-tagline">for your guidance, support, trust, and for helping me see the bigger picture</p>
+    <div class="hero-rule">
+      <div class="hero-rule-line"></div>
+      <div class="hero-rule-diamond"></div>
+      <div class="hero-rule-line rev"></div>
+    </div>
+    <span class="hero-from">From Pravar</span>
+  </div>
+  <div class="scroll-cue">
+    <span>read on</span>
+    <div class="scroll-cue-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════ LETTER ═══════════ -->
+<section class="letter-wrap">
+  <p class="section-label reveal">a note</p>
+
+  <article class="letter-card reveal">
+    <p class="letter-date">May 2026</p>
+    <p class="letter-salutation">Dear Joe,</p>
+
+    <div class="letter-body">
+      <p>
+        As this is my last week working here, I wanted to create a small farewell page to say thank you.
+      </p>
+      <p>
+        I am truly grateful for the support and guidance you have given me during my time here. From
+        approving timesheets and helping with work logistics to offering me the chance to explore the
+        business side of things, you always made me feel supported and encouraged to grow beyond just
+        the tasks in front of me.
+      </p>
+      <p>
+        One moment I will always appreciate is when we met in person and you offered me the opportunity
+        to learn more about the business side of the work. That meant a lot to me because it showed that
+        you saw potential in me beyond my current role, and it gave me confidence to think more broadly
+        about where I could grow professionally.
+      </p>
+      <p>
+        I also want to thank you for your valuable advice and the support you have shown me throughout
+        my time here. Whether it was work-related guidance, graduate school support, or helping me think
+        about my future more clearly, your encouragement has meant a lot to me.
+      </p>
+      <p>
+        I also want to sincerely thank you for being one of my recommenders for graduate school. Your
+        willingness to support my MS applications, submit letters, and help me during such an important
+        stage meant a lot. When I received my first offer letter, it felt special to be able to share
+        that moment with people like you who supported me along the way.
+      </p>
+      <p>
+        <span class="em2">Thank you for your patience, your leadership, and your belief in me.</span>
+        I have learned a lot from being part of this team, and I am grateful that I had the chance to
+        work under your guidance.
+      </p>
+      <p>
+        I will carry this experience with me as I move into the next chapter.
+      </p>
+    </div>
+
+    <div class="sig">
+      <span class="sig-close">With sincere gratitude,</span>
+      <span class="sig-name">Pravar</span>
+    </div>
+  </article>
+</section>
+
+<!-- ═══════════ THINGS I'LL REMEMBER ═══════════ -->
+<section class="remember-wrap">
+  <p class="section-label reveal">looking back</p>
+
+  <div class="remember-card reveal">
+    <h2 class="remember-title">Things I'll remember from working with you</h2>
+    <ul class="remember-list">
+      <li>The first time we met in person and talked about exploring the business side of things</li>
+      <li>Your calm and direct guidance when decisions needed to be made</li>
+      <li>The support you gave me during my graduate school application process</li>
+      <li>Your willingness to write recommendation letters for me</li>
+      <li>The way you helped coordinate things without making them feel stressful</li>
+      <li>Your congratulations when I shared my first offer letter</li>
+      <li>The feeling that I had leaders around me who genuinely wanted me to succeed</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ MENTOR SECTION ═══════════ -->
+<section class="mentor-wrap">
+  <p class="section-label reveal">on mentorship</p>
+
+  <div class="mentor-card reveal">
+    <h2 class="mentor-title">Good mentors do not always need long speeches.</h2>
+    <div class="mentor-lines">
+      <div class="mentor-line">
+        <div class="mentor-line-dot"></div>
+        <span class="mentor-line-text">Sometimes mentorship is a quick Zoom call, a direct answer, a thoughtful opportunity.</span>
+      </div>
+      <div class="mentor-line">
+        <div class="mentor-line-dot"></div>
+        <span class="mentor-line-text">Sometimes it is a recommendation letter, or a simple message of encouragement at the right time.</span>
+      </div>
+      <div class="mentor-line">
+        <div class="mentor-line-dot"></div>
+        <span class="mentor-line-text">Sometimes it is offering someone a chance to see the bigger picture when they are still figuring out the details.</span>
+      </div>
+    </div>
+    <p class="mentor-footer">
+      You gave me that kind of support throughout my time here, and I truly appreciate it.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════ LIGHT SUMMARY ═══════════ -->
+<section class="summary-wrap">
+  <p class="section-label reveal">a very accurate summary</p>
+
+  <div class="summary-card reveal">
+    <h2 class="summary-title">Working with Joe</h2>
+    <div class="summary-steps">
+      <div class="sum-step">
+        <div class="sum-dot"></div>
+        <span class="sum-text">Pravar sends a timesheet reminder.</span>
+      </div>
+      <div class="sum-step">
+        <div class="sum-dot"></div>
+        <span class="sum-text">Joe says, <strong>"On it."</strong></span>
+      </div>
+      <div class="sum-step">
+        <div class="sum-dot"></div>
+        <span class="sum-text">Pravar asks for advice or help.</span>
+      </div>
+      <div class="sum-step">
+        <div class="sum-dot"></div>
+        <span class="sum-text">Joe handles it <strong>calmly</strong>.</span>
+      </div>
+      <div class="sum-step">
+        <div class="sum-dot"></div>
+        <span class="sum-text">A decision gets made.</span>
+      </div>
+      <div class="sum-step">
+        <div class="sum-dot"></div>
+        <span class="sum-text">Things move forward.</span>
+      </div>
+      <div class="sum-step">
+        <div class="sum-dot"></div>
+        <span class="sum-text">No unnecessary drama.</span>
+      </div>
+      <div class="sum-step">
+        <div class="sum-dot"></div>
+        <span class="sum-text"><strong>Just leadership.</strong></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ GRAD SCHOOL ═══════════ -->
+<section class="grad-wrap">
+  <p class="section-label reveal">the recommendation letters</p>
+
+  <div class="grad-card reveal">
+    <span class="grad-icon">🎓</span>
+    <h2 class="grad-title">Thank you for supporting my graduate school applications</h2>
+    <div class="grad-body">
+      <p>
+        When I asked if you would be willing to be a recommender, you immediately agreed and even
+        thought about how your letter and Mia's letter could emphasize different things instead of
+        being redundant. That showed a level of care and thoughtfulness I really appreciated.
+      </p>
+      <p>
+        Your support helped me take an important step toward my future, and I will always be
+        grateful for it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ APPRECIATION ═══════════ -->
+<section class="appreciation-wrap">
+  <p class="section-label reveal">what I appreciated most</p>
+
+  <div class="appreciation-card reveal">
+    <h2 class="appreciation-title">You made me feel trusted</h2>
+    <div class="appreciation-body">
+      <p>
+        Even though many of our conversations were about practical things — timesheets, access,
+        payments, recommendations, deadlines — the way you handled them always made me feel like
+        I was part of a team that cared about my growth.
+      </p>
+      <p>
+        Your support during my graduate school applications meant a lot because that was not just
+        a work-related thing. It was a future-related thing. I am genuinely thankful that you were
+        willing to be part of that process.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CLOSING ═══════════ -->
+<section class="closing-wrap">
+  <p class="closing-main reveal">
+    This is not really goodbye.
+  </p>
+  <p class="closing-note reveal">
+    It is more of a thank you for being part of a very important chapter in my life.
+    Thank you for your leadership, support, and belief in me, Joe.
+    I am grateful I got the chance to work with you.
+  </p>
+  <span class="closing-sig reveal">Pravar</span>
+  <div class="seal reveal">🎓</div>
+</section>
+
+<script>
+  const hero   = document.getElementById('hero');
+  const colors = ['#B4902A','#E4C055','#CCA838','#F5EDD5','#7A1828'];
+  for (let i = 0; i < 50; i++) {
+    const p  = document.createElement('div');
+    p.className = 'particle';
+    const w  = Math.random() * 1 + 1;
+    const h  = w * (Math.random() * 8 + 6);
+    const dx = (Math.random() - 0.5) * 50;
+    const peak  = (Math.random() * 0.25 + 0.3).toFixed(2);
+    const angle = (Math.random() * 6 + 6).toFixed(1);
+    p.style.cssText = [
+      `width:${w.toFixed(1)}px`, `height:${h.toFixed(1)}px`,
+      `left:${Math.random() * 100}%`,
+      `top:-12px`,
+      `--dx:${dx.toFixed(0)}px`,
+      `--angle:${angle}deg`,
+      `--peak:${peak}`,
+      `background:${colors[Math.floor(Math.random() * colors.length)]}`,
+      `animation-delay:${(Math.random() * 8).toFixed(2)}s`,
+      `animation-duration:${(Math.random() * 2.7 + 1.8).toFixed(2)}s`,
+    ].join(';');
+    hero.appendChild(p);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('in'), 0);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

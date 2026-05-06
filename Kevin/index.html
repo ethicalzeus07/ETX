@@ -6,7 +6,7 @@
   <title>For Kevin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -30,7 +30,7 @@
 
     body {
       background: var(--bg-deep);
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       color: var(--ink);
       overflow-x: hidden;
     }
@@ -88,17 +88,17 @@
 
     .particle {
       position: absolute;
-      border-radius: 50%;
+      border-radius: 2px;
       opacity: 0;
-      animation: floatUp linear infinite;
+      animation: rainFall linear infinite;
       pointer-events: none;
     }
 
-    @keyframes floatUp {
-      0%   { transform: translateY(105vh) translateX(0) scale(0);            opacity: 0; }
-      6%   { opacity: 0.8; }
-      92%  { opacity: 0.3; }
-      100% { transform: translateY(-10vh) translateX(var(--dx, 0)) scale(0.3); opacity: 0; }
+    @keyframes rainFall {
+      0%   { transform: translateY(-12vh) translateX(0) rotate(var(--angle, 8deg));            opacity: 0; }
+      5%   { opacity: var(--peak, 0.45); }
+      88%  { opacity: calc(var(--peak, 0.45) * 0.5); }
+      100% { transform: translateY(112vh) translateX(var(--dx, 0)) rotate(var(--angle, 8deg)); opacity: 0; }
     }
 
     .hero-inner {
@@ -116,7 +116,7 @@
     }
 
     .hero-eyebrow {
-      font-family: 'Caveat', cursive;
+      font-family: 'Dancing Script', cursive;
       font-size: clamp(1.1rem, 2.5vw, 1.5rem);
       color: var(--gold-glow);
       letter-spacing: 0.14em;
@@ -135,11 +135,10 @@
       animation: fadeUp 1.2s ease-out 0.9s forwards;
     }
 
-    .hero-name .fn { display: block; color: var(--cream); font-style: italic; }
-    .hero-name .ln { display: block; color: var(--gold-bright); font-weight: 500; }
+    .hero-name { font-style: italic; }
 
     .hero-sub {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-style: italic;
       font-size: clamp(0.9rem, 2vw, 1.1rem);
       color: rgba(249,241,224,0.45);
@@ -182,7 +181,7 @@
     }
 
     .scroll-cue span {
-      font-family: 'Caveat', cursive;
+      font-family: 'Dancing Script', cursive;
       font-size: 0.85rem;
       letter-spacing: 0.15em;
       color: rgba(249,241,224,0.32);
@@ -213,7 +212,7 @@
     }
 
     .section-eyebrow {
-      font-family: 'Caveat', cursive;
+      font-family: 'Dancing Script', cursive;
       font-size: 0.9rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -266,7 +265,7 @@
     .letter-card > * { position: relative; z-index: 1; }
 
     .letter-date {
-      font-family: 'Caveat', cursive;
+      font-family: 'Dancing Script', cursive;
       font-size: 0.95rem;
       color: var(--ink-mid);
       opacity: 0.5;
@@ -275,7 +274,7 @@
     }
 
     .letter-salutation {
-      font-family: 'Caveat', cursive;
+      font-family: 'Dancing Script', cursive;
       font-size: 2.4rem;
       font-weight: 600;
       color: var(--ink);
@@ -284,7 +283,7 @@
     }
 
     .letter-body {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1.04rem;
       line-height: 1.95;
       color: var(--ink-light);
@@ -304,14 +303,14 @@
     }
 
     .sig-close {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-style: italic;
       font-size: 1rem;
       color: var(--ink-light);
     }
 
     .sig-name {
-      font-family: 'Caveat', cursive;
+      font-family: 'Dancing Script', cursive;
       font-size: 3.2rem;
       font-weight: 700;
       color: var(--ink);
@@ -334,7 +333,7 @@
     }
 
     .photos-label {
-      font-family: 'Caveat', cursive;
+      font-family: 'Dancing Script', cursive;
       font-size: 0.9rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -377,7 +376,7 @@
     }
 
     .polaroid-label {
-      font-family: 'Caveat', cursive;
+      font-family: 'Dancing Script', cursive;
       font-size: 1.05rem;
       color: #444;
       text-align: center;
@@ -447,7 +446,7 @@
     .mem-icon  { font-size: 2rem; display: block; margin-bottom: 0.65rem; }
 
     .mem-label {
-      font-family: 'Caveat', cursive;
+      font-family: 'Dancing Script', cursive;
       font-size: 0.8rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -465,7 +464,7 @@
     }
 
     .mem-body {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 0.86rem;
       line-height: 1.72;
       color: var(--ink-light);
@@ -506,7 +505,7 @@
 
     .closing-quote em {
       display: block;
-      font-family: 'Caveat', cursive;
+      font-family: 'Dancing Script', cursive;
       font-style: normal;
       font-size: 0.52em;
       letter-spacing: 0.1em;
@@ -558,10 +557,7 @@
 <section class="hero" id="hero">
   <div class="hero-inner">
     <p class="hero-eyebrow">a letter for</p>
-    <h1 class="hero-name">
-      <span class="fn">Kevin</span>
-      <span class="ln">Segovia</span>
-    </h1>
+    <h1 class="hero-name">Kevin</h1>
     <p class="hero-sub">from Pravar, with thanks</p>
     <span class="hero-cup">☕</span>
   </div>
@@ -718,19 +714,24 @@
 <script>
   const hero   = document.getElementById('hero');
   const colors = ['#DFA830','#F2C855','#F6EDD8','#C8901A','#EED080'];
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 50; i++) {
     const p  = document.createElement('div');
     p.className = 'particle';
-    const sz = Math.random() * 2.8 + 0.8;
-    const dx = (Math.random() - 0.5) * 130;
+    const w  = Math.random() * 1 + 1;
+    const h  = w * (Math.random() * 8 + 6);
+    const dx = (Math.random() - 0.5) * 50;
+    const peak  = (Math.random() * 0.25 + 0.3).toFixed(2);
+    const angle = (Math.random() * 6 + 6).toFixed(1);
     p.style.cssText = [
-      `width:${sz}px`, `height:${sz}px`,
+      `width:${w.toFixed(1)}px`, `height:${h.toFixed(1)}px`,
       `left:${Math.random() * 100}%`,
-      `bottom:-6px`,
-      `--dx:${dx}px`,
+      `top:-12px`,
+      `--dx:${dx.toFixed(0)}px`,
+      `--angle:${angle}deg`,
+      `--peak:${peak}`,
       `background:${colors[Math.floor(Math.random() * colors.length)]}`,
-      `animation-delay:${Math.random() * 10}s`,
-      `animation-duration:${Math.random() * 9 + 8}s`,
+      `animation-delay:${(Math.random() * 8).toFixed(2)}s`,
+      `animation-duration:${(Math.random() * 2.7 + 1.8).toFixed(2)}s`,
     ].join(';');
     hero.appendChild(p);
   }

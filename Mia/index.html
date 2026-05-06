@@ -6,7 +6,7 @@
   <title>For Mia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -33,7 +33,7 @@
 
     body {
       background: var(--bg-deep);
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       color: var(--ink);
       overflow-x: hidden;
     }
@@ -92,17 +92,17 @@
 
     .particle {
       position: absolute;
-      border-radius: 50%;
+      border-radius: 2px;
       opacity: 0;
-      animation: floatUp linear infinite;
+      animation: rainFall linear infinite;
       pointer-events: none;
     }
 
-    @keyframes floatUp {
-      0%   { transform: translateY(105vh) translateX(0) scale(0);             opacity: 0; }
-      6%   { opacity: 0.7; }
-      92%  { opacity: 0.25; }
-      100% { transform: translateY(-10vh) translateX(var(--dx, 0)) scale(0.3); opacity: 0; }
+    @keyframes rainFall {
+      0%   { transform: translateY(-12vh) translateX(0) rotate(var(--angle, 8deg));             opacity: 0; }
+      5%   { opacity: var(--peak, 0.45); }
+      88%  { opacity: calc(var(--peak, 0.45) * 0.5); }
+      100% { transform: translateY(112vh) translateX(var(--dx, 0)) rotate(var(--angle, 8deg)); opacity: 0; }
     }
 
     .hero-inner {
@@ -120,7 +120,7 @@
     }
 
     .hero-eyebrow {
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-size: clamp(1.1rem, 2.5vw, 1.5rem);
       color: var(--gold-glow);
       letter-spacing: 0.14em;
@@ -129,7 +129,7 @@
     }
 
     .hero-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(6rem, 18vw, 13rem);
       font-weight: 300;
       line-height: 0.9;
@@ -142,7 +142,7 @@
     }
 
     .hero-tagline {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-style: italic;
       font-size: clamp(0.9rem, 2vw, 1.1rem);
       color: rgba(248,242,226,0.45);
@@ -154,7 +154,7 @@
 
     .hero-from {
       display: inline-block;
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-size: 1.3rem;
       font-weight: 600;
       color: var(--gold-bright);
@@ -183,7 +183,7 @@
     }
 
     .scroll-cue span {
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-size: 0.85rem;
       letter-spacing: 0.15em;
       color: rgba(248,242,226,0.30);
@@ -214,7 +214,7 @@
     }
 
     .section-label {
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-size: 0.9rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -264,7 +264,7 @@
     .letter-card > * { position: relative; z-index: 1; }
 
     .letter-date {
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-size: 0.95rem;
       color: var(--ink-mid);
       opacity: 0.5;
@@ -273,7 +273,7 @@
     }
 
     .letter-salutation {
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-size: 2.4rem;
       font-weight: 600;
       color: var(--ink);
@@ -281,7 +281,7 @@
     }
 
     .letter-body {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1.04rem;
       line-height: 1.95;
       color: var(--ink-light);
@@ -299,8 +299,8 @@
       gap: 0.25rem;
     }
 
-    .sig-close { font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 1rem; color: var(--ink-light); }
-    .sig-name  { font-family: 'Caveat', cursive; font-size: 3.2rem; font-weight: 700; color: var(--ink); line-height: 1; margin-top: 0.4rem; }
+    .sig-close { font-family: 'Space Grotesk', sans-serif; font-style: italic; font-size: 1rem; color: var(--ink-light); }
+    .sig-name  { font-family: 'Kalam', cursive; font-size: 3.2rem; font-weight: 700; color: var(--ink); line-height: 1; margin-top: 0.4rem; }
 
     /* ════════════════════════════════
        THINGS I'LL REMEMBER
@@ -349,7 +349,7 @@
     .remember-card > * { position: relative; z-index: 1; }
 
     .remember-title {
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-size: 1.6rem;
       font-weight: 700;
       color: var(--ink);
@@ -366,7 +366,7 @@
     }
 
     .remember-list li {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 0.97rem;
       line-height: 1.7;
       color: var(--ink-light);
@@ -422,7 +422,7 @@
     .dot-g { background: #1A3A1C; }
 
     .bug-card-title {
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-size: 0.9rem;
       color: rgba(160,210,140,0.45);
       margin-left: 0.4rem;
@@ -455,7 +455,7 @@
     }
 
     .bug-step-text {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 0.94rem;
       color: rgba(220,240,210,0.75);
       line-height: 1.5;
@@ -479,7 +479,7 @@
       margin: 0.5rem 0.5rem 0.5rem;
       border: 1px dashed rgba(90,140,106,0.25);
       border-radius: 3px;
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-size: 1.05rem;
       color: rgba(90,140,106,0.55);
       letter-spacing: 0.08em;
@@ -520,7 +520,7 @@
     }
 
     .appreciation-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.7rem;
       font-weight: 500;
       color: var(--ink);
@@ -528,7 +528,7 @@
     }
 
     .appreciation-body {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1rem;
       line-height: 1.9;
       color: var(--ink-light);
@@ -550,7 +550,7 @@
     }
 
     .timeline-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(1.8rem, 4vw, 2.6rem);
       font-weight: 300;
       font-style: italic;
@@ -607,7 +607,7 @@
     .tl-content { flex: 1; }
 
     .tl-label {
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-size: 0.85rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -616,7 +616,7 @@
     }
 
     .tl-head {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: 1.2rem;
       font-weight: 600;
       color: var(--cream);
@@ -625,7 +625,7 @@
     }
 
     .tl-body {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 0.9rem;
       line-height: 1.75;
       color: rgba(248,242,226,0.5);
@@ -654,7 +654,7 @@
     }
 
     .closing-main {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Playfair Display', Georgia, serif;
       font-size: clamp(1.4rem, 3vw, 2.2rem);
       font-weight: 300;
       color: rgba(248,242,226,0.88);
@@ -664,7 +664,7 @@
     }
 
     .closing-note {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-style: italic;
       font-size: clamp(0.95rem, 2vw, 1.1rem);
       color: rgba(248,242,226,0.5);
@@ -674,7 +674,7 @@
     }
 
     .closing-sig {
-      font-family: 'Caveat', cursive;
+      font-family: 'Kalam', cursive;
       font-size: 2.4rem;
       font-weight: 700;
       color: var(--gold-bright);
@@ -930,19 +930,24 @@
 <script>
   const hero   = document.getElementById('hero');
   const colors = ['#5A8C6A','#A0D090','#C8A030','#E0BC55','#F4EDD5'];
-  for (let i = 0; i < 38; i++) {
+  for (let i = 0; i < 50; i++) {
     const p  = document.createElement('div');
     p.className = 'particle';
-    const sz = Math.random() * 2.8 + 0.8;
-    const dx = (Math.random() - 0.5) * 130;
+    const w  = Math.random() * 1 + 1;
+    const h  = w * (Math.random() * 8 + 6);
+    const dx = (Math.random() - 0.5) * 50;
+    const peak  = (Math.random() * 0.25 + 0.3).toFixed(2);
+    const angle = (Math.random() * 6 + 6).toFixed(1);
     p.style.cssText = [
-      `width:${sz}px`, `height:${sz}px`,
+      `width:${w.toFixed(1)}px`, `height:${h.toFixed(1)}px`,
       `left:${Math.random() * 100}%`,
-      `bottom:-6px`,
-      `--dx:${dx}px`,
+      `top:-12px`,
+      `--dx:${dx.toFixed(0)}px`,
+      `--angle:${angle}deg`,
+      `--peak:${peak}`,
       `background:${colors[Math.floor(Math.random() * colors.length)]}`,
-      `animation-delay:${Math.random() * 10}s`,
-      `animation-duration:${Math.random() * 9 + 8}s`,
+      `animation-delay:${(Math.random() * 8).toFixed(2)}s`,
+      `animation-duration:${(Math.random() * 2.7 + 1.8).toFixed(2)}s`,
     ].join(';');
     hero.appendChild(p);
   }
