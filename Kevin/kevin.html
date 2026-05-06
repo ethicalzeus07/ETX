@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Kevin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep:       #05070E;
+      --bg-warm:       #0B0D1E;
+      --bg-mid:        #111430;
+      --parchment:     #F6EDD8;
+      --parchment-alt: #EFE2BE;
+      --parchment-dim: #E8D9A8;
+      --ink:           #160F28;
+      --ink-mid:       #2A2242;
+      --ink-light:     #3D3458;
+      --gold:          #C8901A;
+      --gold-bright:   #DFA830;
+      --gold-glow:     #F2C855;
+      --cream:         #F9F1E0;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      font-family: 'Lora', Georgia, serif;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse 90% 65% at 50% 58%, #1B1D4A 0%, #05070E 72%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 20% 18%, rgba(255,220,140,0.35) 0%, transparent 100%),
+        radial-gradient(1px 1px at 75% 12%, rgba(255,220,140,0.25) 0%, transparent 100%),
+        radial-gradient(1px 1px at 43% 65%, rgba(255,220,140,0.20) 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 44%, rgba(255,220,140,0.30) 0%, transparent 100%),
+        radial-gradient(1px 1px at 12% 80%, rgba(255,220,140,0.18) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 30%, rgba(255,220,140,0.22) 0%, transparent 100%),
+        radial-gradient(1px 1px at 95% 75%, rgba(255,220,140,0.28) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 450px;
+      background: radial-gradient(ellipse, rgba(200,144,26,0.09) 0%, transparent 68%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(105vh) translateX(0) scale(0);            opacity: 0; }
+      6%   { opacity: 0.8; }
+      92%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) translateX(var(--dx, 0)) scale(0.3); opacity: 0; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      animation: rise 1.8s cubic-bezier(.22,.82,.34,1) forwards;
+      opacity: 0;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--gold-glow);
+      letter-spacing: 0.14em;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 0.6s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(5.5rem, 16vw, 12rem);
+      font-weight: 300;
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      margin-top: 0.3em;
+      opacity: 0;
+      animation: fadeUp 1.2s ease-out 0.9s forwards;
+    }
+
+    .hero-name .fn { display: block; color: var(--cream); font-style: italic; }
+    .hero-name .ln { display: block; color: var(--gold-bright); font-weight: 500; }
+
+    .hero-sub {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: rgba(249,241,224,0.45);
+      margin-top: 1.8rem;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 1.5s forwards;
+    }
+
+    .hero-cup {
+      display: block;
+      font-size: 2.8rem;
+      margin-top: 1.4rem;
+      opacity: 0;
+      filter: drop-shadow(0 0 22px rgba(200,144,26,0.55));
+      animation: fadeUp 1s ease-out 2s forwards, bob 3.5s ease-in-out 3.2s infinite;
+    }
+
+    @keyframes bob {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-9px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 2.8s forwards;
+    }
+
+    .scroll-cue span {
+      font-family: 'Caveat', cursive;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: rgba(249,241,224,0.32);
+    }
+
+    .scroll-cue-line {
+      width: 1px;
+      height: 35px;
+      background: linear-gradient(to bottom, rgba(200,144,26,0.6), transparent);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 0.35; transform: scaleY(0.7); transform-origin: top; }
+      50%      { opacity: 0.9;  transform: scaleY(1);   transform-origin: top; }
+    }
+
+    /* ════════════════════════════════
+       LETTER
+    ════════════════════════════════ */
+    .letter-wrap {
+      background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-warm) 18%, var(--bg-mid) 100%);
+      padding: 5rem 1.5rem 6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .section-eyebrow {
+      font-family: 'Caveat', cursive;
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.65;
+    }
+
+    .letter-card {
+      max-width: 700px;
+      width: 100%;
+      background: var(--parchment);
+      position: relative;
+      padding: 3.5rem 4rem 4rem;
+      box-shadow:
+        0 0 0 1px rgba(100,120,200,0.12),
+        0 25px 70px rgba(0,0,0,0.7),
+        inset 0 0 40px rgba(220,200,140,0.06);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 31px,
+        rgba(140,130,80,0.10) 31px,
+        rgba(140,130,80,0.10) 32px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .letter-card::after {
+      content: '';
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 2px solid rgba(130,110,60,0.10);
+      box-shadow: inset 0 0 8px rgba(130,110,60,0.06), 0 0 0 5px rgba(130,110,60,0.04);
+      top: -22px;
+      right: 55px;
+      pointer-events: none;
+    }
+
+    .letter-card > * { position: relative; z-index: 1; }
+
+    .letter-date {
+      font-family: 'Caveat', cursive;
+      font-size: 0.95rem;
+      color: var(--ink-mid);
+      opacity: 0.5;
+      text-align: right;
+      margin-bottom: 2.2rem;
+    }
+
+    .letter-salutation {
+      font-family: 'Caveat', cursive;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 1.8rem;
+      line-height: 1.2;
+    }
+
+    .letter-body {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.04rem;
+      line-height: 1.95;
+      color: var(--ink-light);
+    }
+
+    .letter-body p { margin-bottom: 1.5rem; }
+    .letter-body p:last-child { margin-bottom: 0; }
+
+    .hl  { color: #7A5010; font-style: italic; }
+    .em2 { color: var(--ink); font-weight: 500; }
+
+    .sig {
+      margin-top: 2.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .sig-close {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-light);
+    }
+
+    .sig-name {
+      font-family: 'Caveat', cursive;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+      margin-top: 0.4rem;
+    }
+
+    .sig-emoji { font-size: 1.5rem; margin-top: 0.4rem; }
+
+    /* ════════════════════════════════
+       PHOTOS
+    ════════════════════════════════ */
+    .photos-wrap {
+      background: var(--bg-mid);
+      padding: 4rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .photos-label {
+      font-family: 'Caveat', cursive;
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.6;
+    }
+
+    .photos-grid {
+      display: flex;
+      gap: 3rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 0.85rem 0.85rem 2.8rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.55), 0 2px 8px rgba(0,0,0,0.3);
+      width: 220px;
+      transition: transform 0.3s cubic-bezier(.22,.82,.34,1), box-shadow 0.3s ease;
+      cursor: default;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-2.5deg); }
+    .polaroid:nth-child(2) { transform: rotate(1.8deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.04) !important;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.65), 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.02) saturate(0.95);
+    }
+
+    .polaroid-label {
+      font-family: 'Caveat', cursive;
+      font-size: 1.05rem;
+      color: #444;
+      text-align: center;
+      margin-top: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* ════════════════════════════════
+       MEMORY CARDS
+    ════════════════════════════════ */
+    .memories-wrap {
+      background: linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-warm) 100%);
+      padding: 2rem 1.5rem 6rem;
+    }
+
+    .mem-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      text-align: center;
+      margin-bottom: 3rem;
+      opacity: 0.82;
+    }
+
+    .mem-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .mem-card {
+      background: var(--parchment);
+      padding: 1.75rem 1.7rem 1.9rem;
+      border-radius: 2px;
+      position: relative;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.55);
+      transition: transform 0.32s cubic-bezier(.22,.82,.34,1), box-shadow 0.32s ease;
+      will-change: transform;
+    }
+
+    .mem-card:nth-child(3n+1) { transform: rotate(-1.4deg); background: var(--parchment); }
+    .mem-card:nth-child(3n+2) { transform: rotate( 0.9deg); background: var(--parchment-alt); }
+    .mem-card:nth-child(3n+3) { transform: rotate(-0.6deg); background: var(--parchment-dim); }
+
+    .mem-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.025) !important;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,144,26,0.15);
+      z-index: 20;
+    }
+
+    .mem-card::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 18px;
+      background: rgba(200,160,80,0.30);
+      border-radius: 2px;
+    }
+
+    .mem-icon  { font-size: 2rem; display: block; margin-bottom: 0.65rem; }
+
+    .mem-label {
+      font-family: 'Caveat', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8B6010;
+      margin-bottom: 0.4rem;
+    }
+
+    .mem-head {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.7rem;
+      line-height: 1.35;
+    }
+
+    .mem-body {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.86rem;
+      line-height: 1.72;
+      color: var(--ink-light);
+    }
+
+    /* ════════════════════════════════
+       CLOSING
+    ════════════════════════════════ */
+    .closing-wrap {
+      background: radial-gradient(ellipse 130% 100% at 50% 110%, #1B1D4A 0%, var(--bg-deep) 65%);
+      padding: 6rem 2rem 7rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(200,144,26,0.4), transparent);
+    }
+
+    .closing-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(249,241,224,0.88);
+      max-width: 680px;
+      margin: 0 auto 3.5rem;
+      line-height: 1.6;
+    }
+
+    .closing-quote em {
+      display: block;
+      font-family: 'Caveat', cursive;
+      font-style: normal;
+      font-size: 0.52em;
+      letter-spacing: 0.1em;
+      color: var(--gold-bright);
+      margin-top: 1.2rem;
+      opacity: 0.72;
+    }
+
+    .seal {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #C88020, #4A2808);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      box-shadow:
+        0 0 0 3px rgba(200,144,26,0.28),
+        0 0 0 8px rgba(200,144,26,0.09),
+        0 14px 35px rgba(0,0,0,0.55);
+      animation: sealPulse 3.5s ease-in-out infinite;
+    }
+
+    @keyframes sealPulse {
+      0%,100% { box-shadow: 0 0 0 3px rgba(200,144,26,0.28), 0 0 0 8px rgba(200,144,26,0.09), 0 14px 35px rgba(0,0,0,0.55); }
+      50%      { box-shadow: 0 0 0 4px rgba(200,144,26,0.45), 0 0 0 14px rgba(200,144,26,0.12), 0 14px 45px rgba(200,144,26,0.20); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 580px) {
+      .letter-card  { padding: 2.4rem 1.6rem 3rem; }
+      .mem-grid     { grid-template-columns: 1fr; }
+      .photos-grid  { gap: 2rem; }
+      .polaroid     { width: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">a letter for</p>
+    <h1 class="hero-name">
+      <span class="fn">Kevin</span>
+      <span class="ln">Segovia</span>
+    </h1>
+    <p class="hero-sub">from Pravar, with thanks</p>
+    <span class="hero-cup">☕</span>
+  </div>
+  <div class="scroll-cue">
+    <span>read on</span>
+    <div class="scroll-cue-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════ LETTER ═══════════ -->
+<section class="letter-wrap">
+  <p class="section-eyebrow reveal">a note</p>
+
+  <article class="letter-card reveal">
+    <p class="letter-date">May 2026</p>
+    <p class="letter-salutation">Dear Kevin,</p>
+
+    <div class="letter-body">
+      <p>
+        Working with you has honestly been one of the best parts of this whole experience.
+        Not just because you always had an answer when I needed one, but because you actually
+        cared about how things were going for me beyond just the work.
+      </p>
+      <p>
+        The LOR thing caught me completely off guard. You talked to Mia about getting recommendation
+        letters for my applications without me even bringing it up. I really did not expect that,
+        and it meant a lot more than I probably showed.
+      </p>
+      <p>
+        Every question I had, you made time for. I asked a lot of them, and you never once
+        made me feel like I was bothering you. You'd jump on a Zoom, send a link, explain the context,
+        and move on like it was nothing. That's not something everyone does.
+      </p>
+      <p>
+        I remember asking you once whether not having an internship would hurt my grad school chances.
+        You gave me a straight answer with real advice and told me to reach out if I needed anything.
+        Simple as that, but it stuck with me.
+      </p>
+      <p>
+        The resume feedback, the "good luck" on every exam, the LEI meeting invite, getting excited
+        about the potluck dish without asking a single follow-up question - those are the kinds of things
+        you actually remember about a person.
+      </p>
+      <p>
+        So, <span class="em2">thank you</span>. Genuinely. For being a good supervisor and
+        an even better person to work with. I hope our paths cross again.
+      </p>
+    </div>
+
+    <div class="sig">
+      <span class="sig-close">Thanks again,</span>
+      <span class="sig-name">Pravar</span>
+      <span class="sig-emoji">☕</span>
+    </div>
+  </article>
+</section>
+
+<!-- ═══════════ PHOTOS ═══════════ -->
+<section class="photos-wrap">
+  <p class="photos-label reveal">the man himself</p>
+  <div class="photos-grid reveal">
+    <div class="polaroid">
+      <img src="ChatGPT%20Image%20May%206%2C%202026%2C%2001_06_55%20PM.png" alt="Kevin">
+      <p class="polaroid-label">Kevin :-)</p>
+    </div>
+    <div class="polaroid">
+      <img src="ChatGPT%20Image%20May%206%2C%202026%2C%2001_00_04%20PM.png" alt="Kevin, illustrated">
+      <p class="polaroid-label">Kevin (illustrated)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MEMORIES ═══════════ -->
+<section class="memories-wrap">
+  <h2 class="mem-title reveal">a few things worth noting</h2>
+
+  <div class="mem-grid">
+
+    <div class="mem-card reveal">
+      <span class="mem-icon">📜</span>
+      <span class="mem-label">Unprompted</span>
+      <h3 class="mem-head">You sorted the LOR thing before I even thought to ask</h3>
+      <p class="mem-body">
+        Went to Mia about recommendation letters for my grad applications on your own.
+        Nobody asked. That one thing genuinely changed what those applications looked like.
+      </p>
+    </div>
+
+    <div class="mem-card reveal">
+      <span class="mem-icon">🧭</span>
+      <span class="mem-label">Every Time</span>
+      <h3 class="mem-head">Always available, never made me feel like a bother</h3>
+      <p class="mem-body">
+        I had a lot of questions and you answered all of them. Consistently, patiently,
+        without making it a thing. That made a real difference day to day.
+      </p>
+    </div>
+
+    <div class="mem-card reveal">
+      <span class="mem-icon">📄</span>
+      <span class="mem-label">The Resume</span>
+      <h3 class="mem-head">Full doc of feedback, then checked it wasn't too harsh</h3>
+      <p class="mem-body">
+        Went through it properly, left real comments, and followed up to make sure it landed okay.
+        It did. It made it noticeably better.
+      </p>
+    </div>
+
+    <div class="mem-card reveal">
+      <span class="mem-icon">🍗</span>
+      <span class="mem-label">The Potluck</span>
+      <h3 class="mem-head">"I'm excited to see the dish" without a single follow-up question</h3>
+      <p class="mem-body">
+        I said I was bringing the chicken family massacre and you just said you wanted to see it.
+        That kind of energy is hard to come by.
+      </p>
+    </div>
+
+    <div class="mem-card reveal">
+      <span class="mem-icon">☕</span>
+      <span class="mem-label">Consistent</span>
+      <h3 class="mem-head">Good luck on every exam, every time, like you meant it</h3>
+      <p class="mem-body">
+        Small thing, but you said it every single time and it never felt automatic.
+        You were genuinely rooting for me and it showed.
+      </p>
+    </div>
+
+    <div class="mem-card reveal">
+      <span class="mem-icon">🎓</span>
+      <span class="mem-label">The Bigger Stuff</span>
+      <h3 class="mem-head">Grad school advice, connections, real guidance when I needed it</h3>
+      <p class="mem-body">
+        You gave me straight answers about what actually mattered for applications,
+        connected me to the right people, and told me to go for it. That counted.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ CLOSING ═══════════ -->
+<section class="closing-wrap">
+  <p class="closing-quote reveal">
+    Kevin, thank you for being someone who actually showed up.
+    For the advice, the patience, the push in the right direction,
+    and for caring about where I was headed.
+    It made a real difference, and I won't forget it.
+    <em>Pravar, May 2026</em>
+  </p>
+  <div class="seal reveal">☕</div>
+</section>
+
+<script>
+  const hero   = document.getElementById('hero');
+  const colors = ['#DFA830','#F2C855','#F6EDD8','#C8901A','#EED080'];
+  for (let i = 0; i < 40; i++) {
+    const p  = document.createElement('div');
+    p.className = 'particle';
+    const sz = Math.random() * 2.8 + 0.8;
+    const dx = (Math.random() - 0.5) * 130;
+    p.style.cssText = [
+      `width:${sz}px`, `height:${sz}px`,
+      `left:${Math.random() * 100}%`,
+      `bottom:-6px`,
+      `--dx:${dx}px`,
+      `background:${colors[Math.floor(Math.random() * colors.length)]}`,
+      `animation-delay:${Math.random() * 10}s`,
+      `animation-duration:${Math.random() * 9 + 8}s`,
+    ].join(';');
+    hero.appendChild(p);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const delay = e.target.closest('.mem-grid')
+          ? Array.from(e.target.parentNode.children).indexOf(e.target) * 90
+          : 0;
+        setTimeout(() => e.target.classList.add('in'), delay);
+      }
+    });
+  }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

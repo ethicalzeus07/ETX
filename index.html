@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pages</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b12;
+      --panel: #121722;
+      --text: #f6edd8;
+      --muted: #b8ad96;
+      --line: rgba(246, 237, 216, 0.18);
+      --accent: #dfa830;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(223, 168, 48, 0.14), transparent 28rem),
+        radial-gradient(circle at 80% 70%, rgba(90, 140, 106, 0.12), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    main {
+      width: min(680px, 100%);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2.4rem, 8vw, 5rem);
+      font-weight: 500;
+      line-height: 0.95;
+    }
+
+    p {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    nav {
+      display: grid;
+      gap: 14px;
+    }
+
+    a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 64px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--panel) 88%, transparent);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
+    }
+
+    a::after {
+      content: "Open";
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    a:hover,
+    a:focus-visible {
+      border-color: color-mix(in srgb, var(--accent) 70%, white);
+      background: color-mix(in srgb, var(--panel) 96%, white);
+      transform: translateY(-1px);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pages</h1>
+    <p>Choose which HTML page to open.</p>
+    <nav aria-label="Available pages">
+      <a href="mia.html">For Mia</a>
+      <a href="Kevin/kevin.html">For Kevin</a>
+    </nav>
+  </main>
+</body>
+</html>
